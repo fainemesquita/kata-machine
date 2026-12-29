@@ -1,4 +1,10 @@
 export default function bfs(graph: WeightedAdjacencyMatrix, source: number, needle: number): number[] | null {
+    // setting up a graph traversal 
+    //Initialize a seen array with all false values 
+    // and a previous array with all values set to -1. 
+    // Mark the source node as seen in the seen array 
+    // and add it to the queue to begin traversal.
+    
     const seen = new Array(graph.length).fill(false);
     const prev = new Array(graph.length).fill(-1);
 
@@ -33,7 +39,9 @@ export default function bfs(graph: WeightedAdjacencyMatrix, source: number, need
     //stay in the loop until we find a point without a parent
     // if it has no needle, it will be -1 from the start,
     // and imediatelly stop and return out and an empty array
-    // meaning it won't add the source
+    // meaning it won't add the source.
+    //When the previous node is -1, it means the current node 
+    //is the source node, and the path reconstruction is complete.
     while (prev[curr] !== -1) {
         out.push(curr);
         curr = prev[curr];
